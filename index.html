@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強会・講座アーカイブ</title>
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card-bg: #ffffff;
+    --banner-bg: #f2e6d3;
+    --banner-bg2: #ece0cb;
+    --accent: #2f6fed;
+    --accent-ink: #ffffff;
+    --text: #2e2a25;
+    --text-soft: #8c8376;
+    --border: #ece3d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    padding: 44px 24px 28px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 1.5rem;
+    margin: 0 0 6px;
+    letter-spacing: 0.02em;
+  }
+  header p {
+    color: var(--text-soft);
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 90px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(60, 40, 20, 0.04);
+  }
+  .banner {
+    position: relative;
+    background: linear-gradient(135deg, var(--banner-bg), var(--banner-bg2));
+    padding: 20px 20px 16px;
+    min-height: 110px;
+  }
+  .banner .kicker {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 0.68rem;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+  }
+  .banner .spark {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    font-size: 1.1rem;
+    color: #c9a876;
+    opacity: 0.8;
+  }
+  .banner .label {
+    font-size: 0.72rem;
+    color: #a9875a;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .banner .banner-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    max-width: 75%;
+  }
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .card-body h2 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .card-body .desc {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin: 0;
+    flex: 1;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 0.7rem;
+    background: #eef2ff;
+    color: var(--accent);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn.secondary {
+    background: #f1f1f1;
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+  .empty-card {
+    border: 1.5px dashed var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: var(--text-soft);
+    font-size: 0.84rem;
+    text-align: center;
+    padding: 20px;
+  }
+  .parts {
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .parts .parts-label {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+  }
+  .part-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .part-row:last-child {
+    border-bottom: none;
+  }
+  .part-row .part-name {
+    font-size: 0.85rem;
+  }
+  .part-row .part-time {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    display: block;
+  }
+  .part-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  footer {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.76rem;
+    padding-bottom: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>勉強会・講座アーカイブ</h1>
+  <p>これまでの勉強会・個別面談の録画をまとめています</p>
+</header>
+
+<main>
+  <div class="grid">
+
+    <div class="card">
+      <div class="banner">
+        <span class="kicker">Archive</span>
+        <div class="label">個別面談</div>
+        <div class="banner-title">リュウさんとの個別面談</div>
+        <span class="spark">✦</span>
+      </div>
+      <div class="card-body">
+        <h2>個別面談アーカイブ</h2>
+        <p class="desc">プロフィール・冒頭フックの型について話した回。2026/12/24 追加</p>
+        <div class="tags">
+          <span class="tag">約1時間</span>
+          <span class="tag">個別面談</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://youtu.be/0ZL5spZ_30M" target="_blank" rel="noopener">最初から視聴する</a>
+        </div>
+        <div class="parts">
+          <div class="parts-label">パートごとに視聴する</div>
+          <div class="part-row">
+            <span class="part-name">PASONAの法則<span class="part-time">5:00〜</span></span>
+            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=300" target="_blank" rel="noopener">ここから見る</a>
+          </div>
+          <div class="part-row">
+            <span class="part-name">実際の分析<span class="part-time">7:38〜</span></span>
+            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=458" target="_blank" rel="noopener">ここから見る</a>
+          </div>
+          <div class="part-row">
+            <span class="part-name">かなのストーリー徹底解説<span class="part-time">16:45〜</span></span>
+            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=1005" target="_blank" rel="noopener">ここから見る</a>
+          </div>
+          <div class="part-row">
+            <span class="part-name">みんなの質問回答<span class="part-time">31:17〜</span></span>
+            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=1877" target="_blank" rel="noopener">ここから見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-card">
+      次の勉強会・講座のアーカイブは<br>ここに追加されていきます
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  このページはリンクを知っている人のみ閲覧できます
+</footer>
+
+</body>
+</html>
