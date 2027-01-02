@@ -87,50 +87,14 @@
     box-shadow: 0 3px 14px rgba(90, 60, 30, 0.06);
   }
 
-  /* banner: split text (left) + thumbnail (right) */
+  /* banner: single designed image, full bleed */
   .banner {
     position: relative;
-    display: flex;
-    min-height: 124px;
-    background: linear-gradient(135deg, var(--banner-bg), var(--banner-bg2));
-    overflow: hidden;
-  }
-  .banner-text {
-    position: relative;
-    flex: 1.3;
-    padding: 16px 16px 14px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-  }
-  .banner .kicker { font-size: 0.64rem; color: var(--text-soft); letter-spacing: 0.06em; text-align: right; }
-  .banner .label { font-size: 0.68rem; color: var(--accent); font-weight: 700; margin-bottom: 2px; letter-spacing: 0.02em; }
-  .banner .banner-title {
-    font-family: "Zen Maru Gothic", sans-serif;
-    font-weight: 700;
-    font-size: 1.08rem;
-    color: var(--text);
-    line-height: 1.3;
-  }
-  .banner-logo { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-  .banner-logo img { width: 26px; height: 26px; border-radius: 50%; display: block; }
-  .banner-thumb {
-    flex: 1;
-    min-width: 0;
-    position: relative;
+    aspect-ratio: 2.4 / 1;
     background-size: cover;
     background-position: center;
-    border-left: 1px solid rgba(180, 140, 90, 0.15);
+    background-repeat: no-repeat;
   }
-  .banner-thumb::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(247,236,217,0.55), rgba(247,236,217,0));
-  }
-  .sparkle { position: absolute; color: var(--line); opacity: 0.85; font-size: 0.9rem; }
-  .sparkle.s1 { top: 8px; left: 8px; }
-  .sparkle.s2 { bottom: 8px; left: 10px; font-size: 0.6rem; }
 
   .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .card-body h2 { font-family: "Zen Maru Gothic", sans-serif; font-size: 1.02rem; margin: 0; font-weight: 700; }
@@ -151,9 +115,6 @@
   .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; }
   .detail-layout { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
   .detail-thumb { width: 300px; flex-shrink: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-  .detail-thumb .banner { min-height: 160px; flex-direction: column; }
-  .detail-thumb .banner-thumb { min-height: 90px; border-left: none; border-top: 1px solid rgba(180,140,90,0.15); }
-  .detail-thumb .banner-text { padding: 16px 18px 12px; }
   .detail-thumb .thumb-foot { background: var(--card-bg); padding: 14px 18px; font-size: 0.8rem; color: var(--text-soft); }
   .detail-lessons { flex: 1; min-width: 280px; }
   .detail-lessons h3 { font-family: "Zen Maru Gothic", sans-serif; font-size: 0.95rem; color: var(--accent); margin: 0 0 12px; font-weight: 700; }
@@ -214,17 +175,7 @@
     <nav class="breadcrumb"><a id="backToHome">ホーム</a> / <span id="detailCategoryName"></span></nav>
     <div class="detail-layout">
       <div class="detail-thumb">
-        <div class="banner" id="detailBanner">
-          <div class="banner-text">
-            <span class="kicker">Archive</span>
-            <div>
-              <div class="label" id="detailLabel"></div>
-              <div class="banner-title" id="detailTitle"></div>
-            </div>
-            <div class="banner-logo"><img src="assets/link-logo.png" alt="Link"></div>
-          </div>
-          <div class="banner-thumb" id="detailThumb"></div>
-        </div>
+        <div class="banner" id="detailBanner"></div>
         <div class="thumb-foot" id="detailDesc"></div>
       </div>
       <div class="detail-lessons">
@@ -259,26 +210,14 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function thumbUrl(videoId) {
-  return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '';
+function bannerUrl(key) {
+  return `assets/banners/${encodeURIComponent(key)}.png`;
 }
 
 function renderHome() {
   homeView.innerHTML = ARCHIVE_DATA.map(cat => `
     <div class="card">
-      <div class="banner">
-        <div class="banner-text">
-          <span class="kicker">Archive</span>
-          <div>
-            <div class="label">${esc(cat.key)}</div>
-            <div class="banner-title">${esc(cat.label)}</div>
-          </div>
-          <div class="banner-logo"><img src="assets/link-logo.png" alt="Link"></div>
-        </div>
-        <div class="banner-thumb" style="background-image:url('${esc(thumbUrl(cat.thumb))}')"></div>
-        <span class="sparkle s1">✦</span>
-        <span class="sparkle s2">✦</span>
-      </div>
+      <div class="banner" style="background-image:url('${esc(bannerUrl(cat.key))}')"></div>
       <div class="card-body">
         <h2>${esc(cat.label)}アーカイブ</h2>
         <p class="desc">${esc(cat.desc)}</p>
@@ -318,10 +257,8 @@ function showDetail(key) {
   searchInput.value = '';
 
   document.getElementById('detailCategoryName').textContent = cat.label;
-  document.getElementById('detailLabel').textContent = cat.key;
-  document.getElementById('detailTitle').textContent = cat.label;
   document.getElementById('detailDesc').textContent = cat.desc + '（' + cat.count + '本）';
-  document.getElementById('detailThumb').style.backgroundImage = `url('${thumbUrl(cat.thumb)}')`;
+  document.getElementById('detailBanner').style.backgroundImage = `url('${bannerUrl(cat.key)}')`;
 
   const lessonList = document.getElementById('lessonList');
   if (cat.special === 'parts') {
