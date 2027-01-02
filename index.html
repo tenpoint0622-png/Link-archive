@@ -80,7 +80,7 @@
   .card {
     background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 22px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -98,54 +98,75 @@
   /* ...or a split layout: brand text panel + phone mockup with real content */
   .banner.banner-split {
     display: flex;
-    align-items: center;
+    align-items: stretch;
+    aspect-ratio: auto;
+    height: 250px;
     background: linear-gradient(135deg, var(--banner-bg), var(--banner-bg2));
   }
   .banner-split .banner-text {
     position: relative;
-    flex: 1.05;
-    align-self: stretch;
-    padding: 14px 10px 12px 18px;
+    width: 44%;
+    flex-shrink: 0;
+    padding: 16px 10px 14px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
   }
   .banner-split .kicker { font-size: 0.6rem; color: var(--text-soft); letter-spacing: 0.08em; }
-  .banner-split .label { font-size: 0.62rem; color: var(--accent); font-weight: 700; margin-top: 8px; }
+  .banner-split .label { font-size: 0.64rem; color: var(--accent); font-weight: 700; margin-top: 10px; }
   .banner-split .banner-title {
     font-family: "Zen Maru Gothic", sans-serif;
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: 1.3rem;
     color: var(--text);
     line-height: 1.3;
-    margin-top: 2px;
+    margin-top: 4px;
   }
-  .banner-split .banner-logo { display: flex; align-items: center; gap: 6px; }
-  .banner-split .banner-logo img { width: 22px; height: 22px; border-radius: 50%; display: block; }
-  .banner-split .banner-logo span { font-size: 0.6rem; color: var(--text-soft); }
+  .banner-split .banner-sub {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .banner-split .banner-logo { display: flex; align-items: center; gap: 8px; }
+  .banner-split .banner-logo img { width: 36px; height: 36px; border-radius: 50%; display: block; box-shadow: 0 2px 6px rgba(120,90,50,0.15); }
+  .banner-split .banner-logo span {
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-size: 0.78rem;
+    color: var(--text);
+    font-weight: 700;
+  }
   .banner-split .sparkle { position: absolute; color: var(--line); opacity: 0.85; font-size: 0.8rem; top: 8px; left: 8px; }
-  .phone-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; height: 100%; }
+  .photo-side {
+    position: relative;
+    width: 56%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
   .phone {
-    width: 30%;
-    max-width: 92px;
-    aspect-ratio: 92 / 172;
+    width: 60%;
+    aspect-ratio: 9 / 18.5;
     background: #2b2420;
-    border-radius: 16px;
+    border-radius: 22px;
     padding: 5px;
-    box-shadow: 0 6px 14px rgba(70,50,30,0.25);
+    box-shadow: 0 10px 20px rgba(60,40,20,0.3);
   }
   .phone-screen {
     width: 100%; height: 100%;
-    border-radius: 11px;
+    border-radius: 17px;
     position: relative;
     overflow: hidden;
     background-size: cover;
-    background-position: center;
+    background-position: center top;
   }
   .phone-notch {
-    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
-    width: 26px; height: 5px; background: #2b2420; border-radius: 4px; z-index: 2;
+    position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 6px; background: #2b2420; border-radius: 4px; z-index: 2;
   }
 
   .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -892,7 +913,7 @@ const ARCHIVE_DATA = [
     ],
     "thumb": "QhwuFYg3HGQ",
     "bannerType": "photo",
-    "bannerPhoto": "assets/banners/photo_月1ライブ.jpg"
+    "bannerPhoto": "assets/banners/photo_月1ライブ.png"
   },
   {
     "key": "Link合宿",
@@ -959,7 +980,7 @@ const ARCHIVE_DATA = [
     ],
     "thumb": "Fs2XE2DXOUc",
     "bannerType": "photo",
-    "bannerPhoto": "assets/banners/photo_Link合宿.jpg"
+    "bannerPhoto": "assets/banners/photo_Link合宿.png"
   },
   {
     "key": "重要アウトプット",
@@ -1211,10 +1232,11 @@ function bannerHtml(cat) {
             <span class="kicker">Archive</span>
             <div class="label">${esc(cat.key)}</div>
             <div class="banner-title">${esc(cat.label)}</div>
+            <p class="banner-sub">${esc(cat.desc)}</p>
           </div>
           <div class="banner-logo"><img src="assets/link-logo.png" alt="Link"><span>Link</span></div>
         </div>
-        <div class="phone-wrap">
+        <div class="photo-side">
           <div class="phone">
             <div class="phone-screen" style="background-image:url('${esc(cat.bannerPhoto)}')">
               <div class="phone-notch"></div>
