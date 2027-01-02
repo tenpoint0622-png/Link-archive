@@ -27,92 +27,66 @@
     color: var(--text);
     line-height: 1.6;
   }
-  header {
-    padding: 44px 24px 28px;
-    text-align: center;
-  }
-  header h1 {
-    font-size: 1.5rem;
-    margin: 0 0 6px;
-    letter-spacing: 0.02em;
-  }
-  header p {
-    color: var(--text-soft);
-    margin: 0;
-    font-size: 0.88rem;
-  }
-  main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 24px 90px;
-  }
+  header { padding: 44px 24px 28px; text-align: center; }
+  header h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: 0.02em; }
+  header p { color: var(--text-soft); margin: 0; font-size: 0.88rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 24px 90px; }
 
-  /* pickup section */
+  /* pickup */
   .pickup {
     background: linear-gradient(135deg, var(--pickup-bg), var(--pickup-bg2));
     border: 1px solid #f0d89a;
     border-radius: 16px;
     padding: 22px 24px 24px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
-  .pickup .pickup-kicker {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--pickup-accent);
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-  .pickup h2 {
-    font-size: 1.1rem;
-    margin: 0 0 4px;
-  }
-  .pickup .pickup-theme {
-    font-size: 0.82rem;
-    color: #8a6a28;
-    margin: 0 0 14px;
-  }
-  .pickup-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .pickup-row {
+  .pickup .pickup-kicker { font-size: 0.72rem; font-weight: 700; color: var(--pickup-accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pickup h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  .pickup .pickup-theme { font-size: 0.82rem; color: #8a6a28; margin: 0 0 14px; }
+  .pickup-list { display: flex; flex-direction: column; gap: 10px; }
+  .pickup-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,0.65); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+  .pickup-row .pickup-text { display: flex; flex-direction: column; gap: 2px; }
+  .pickup-row .pickup-title { font-size: 0.9rem; font-weight: 600; }
+  .pickup-row .pickup-reason { font-size: 0.76rem; color: var(--text-soft); }
+  .pickup-row .pickup-btn { flex-shrink: 0; font-size: 0.78rem; font-weight: 700; color: var(--pickup-accent); }
+  .pickup-empty { font-size: 0.82rem; color: #8a6a28; text-align: center; padding: 10px; }
+
+  /* toolbar */
+  .toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    background: rgba(255,255,255,0.65);
-    border-radius: 10px;
-    padding: 12px 14px;
-    text-decoration: none;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .toolbar .filter-group { display: flex; align-items: center; gap: 8px; }
+  .toolbar label { font-size: 0.82rem; color: var(--text-soft); }
+  .toolbar select {
+    font-size: 0.86rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
     color: var(--text);
   }
-  .pickup-row .pickup-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  .toolbar .search-group {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+    min-width: 200px;
   }
-  .pickup-row .pickup-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .pickup-row .pickup-reason {
-    font-size: 0.76rem;
-    color: var(--text-soft);
-  }
-  .pickup-row .pickup-btn {
-    flex-shrink: 0;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--pickup-accent);
-  }
-  .pickup-empty {
-    font-size: 0.82rem;
-    color: #8a6a28;
-    text-align: center;
-    padding: 10px;
+  .toolbar .search-group input {
+    width: 100%;
+    font-size: 0.86rem;
+    padding: 9px 14px 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
   }
 
+  /* home grid */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -127,193 +101,69 @@
     flex-direction: column;
     box-shadow: 0 2px 10px rgba(60, 40, 20, 0.04);
   }
-  .card.wide {
-    grid-column: 1 / -1;
-  }
   .banner {
     position: relative;
     background: linear-gradient(135deg, var(--banner-bg), var(--banner-bg2));
     padding: 20px 20px 16px;
     min-height: 110px;
   }
-  .banner .kicker {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    font-size: 0.68rem;
-    color: var(--text-soft);
-    letter-spacing: 0.04em;
-  }
-  .banner .spark {
-    position: absolute;
-    bottom: 14px;
-    right: 18px;
-    font-size: 1.1rem;
-    color: #c9a876;
-    opacity: 0.8;
-  }
-  .banner .label {
-    font-size: 0.72rem;
-    color: #a9875a;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .banner .banner-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text);
-    max-width: 75%;
-  }
-  .card-body {
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-  .card-body h2 {
-    font-size: 1.05rem;
-    margin: 0;
-  }
-  .card-body .desc {
-    font-size: 0.82rem;
-    color: var(--text-soft);
-    margin: 0;
-    flex: 1;
-  }
-  .tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .tag {
-    font-size: 0.7rem;
-    background: #eef2ff;
-    color: var(--accent);
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-  .actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-top: 4px;
-  }
+  .banner .kicker { position: absolute; top: 14px; right: 16px; font-size: 0.68rem; color: var(--text-soft); letter-spacing: 0.04em; }
+  .banner .spark { position: absolute; bottom: 14px; right: 18px; font-size: 1.1rem; color: #c9a876; opacity: 0.8; }
+  .banner .label { font-size: 0.72rem; color: #a9875a; font-weight: 600; margin-bottom: 4px; }
+  .banner .banner-title { font-size: 1.15rem; font-weight: 700; color: var(--text); max-width: 85%; }
+  .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-body h2 { font-size: 1.05rem; margin: 0; }
+  .card-body .desc { font-size: 0.82rem; color: var(--text-soft); margin: 0; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 0.7rem; background: #eef2ff; color: var(--accent); padding: 2px 9px; border-radius: 999px; }
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--accent-ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 600; text-decoration: none;
+    padding: 9px 18px; border-radius: 8px;
+    background: var(--accent); color: var(--accent-ink);
+    border: none; cursor: pointer;
   }
-  .btn.secondary {
-    background: #f1f1f1;
-    color: var(--text-soft);
-    pointer-events: none;
+
+  /* breadcrumb / detail view */
+  .breadcrumb { font-size: 0.82rem; color: var(--text-soft); margin-bottom: 18px; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  .detail-layout { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .detail-thumb { width: 280px; flex-shrink: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .detail-thumb .banner { min-height: 150px; }
+  .detail-thumb .thumb-foot { background: var(--card-bg); padding: 12px 16px; font-size: 0.8rem; color: var(--text-soft); }
+  .detail-lessons { flex: 1; min-width: 280px; }
+  .detail-lessons h3 { font-size: 0.95rem; color: var(--accent); margin: 0 0 12px; }
+  .lesson-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
   }
-  .empty-card {
-    border: 1.5px dashed var(--border);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    color: var(--text-soft);
-    font-size: 0.84rem;
-    text-align: center;
-    padding: 20px;
-  }
-  .parts {
-    border-top: 1px solid var(--border);
-    margin-top: 4px;
-    padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-  }
-  .parts .parts-label {
-    font-size: 0.72rem;
-    color: var(--text-soft);
-    margin-bottom: 6px;
-  }
-  .part-row {
+  .lesson-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
+    gap: 14px;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--border);
   }
-  .part-row:last-child {
-    border-bottom: none;
-  }
-  .part-row .part-name {
-    font-size: 0.85rem;
-  }
-  .part-row .part-time {
-    font-size: 0.72rem;
-    color: var(--text-soft);
-    display: block;
-  }
-  .part-btn {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.76rem;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
+  .lesson-row:last-child { border-bottom: none; }
+  .lesson-row .lesson-text { display: flex; flex-direction: column; gap: 2px; }
+  .lesson-row .lesson-title { font-size: 0.9rem; }
+  .lesson-row .lesson-date { font-size: 0.72rem; color: var(--text-soft); }
+  .lesson-row .btn { flex-shrink: 0; padding: 8px 16px; }
 
-  /* video list inside category cards */
-  .video-list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border);
-    padding-top: 6px;
-  }
-  .video-list.scrollable {
-    max-height: 340px;
-    overflow-y: auto;
-  }
-  .video-row {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 9px 4px;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    color: var(--text);
-  }
-  .video-row:last-child {
-    border-bottom: none;
-  }
-  .video-row:hover {
-    background: #faf6ee;
-  }
-  .video-row .video-date {
-    flex-shrink: 0;
-    font-size: 0.72rem;
-    color: var(--text-soft);
-    width: 54px;
-  }
-  .video-row .video-title {
-    font-size: 0.85rem;
-  }
+  /* search results */
+  .search-meta { font-size: 0.84rem; color: var(--text-soft); margin-bottom: 14px; }
+  .result-tag { font-size: 0.68rem; background: #eef2ff; color: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; }
 
-  footer {
-    text-align: center;
-    color: var(--text-soft);
-    font-size: 0.76rem;
-    padding-bottom: 40px;
+  [hidden] { display: none !important; }
+
+  footer { text-align: center; color: var(--text-soft); font-size: 0.76rem; padding-bottom: 40px; }
+
+  @media (max-width: 640px) {
+    .detail-thumb { width: 100%; }
   }
 </style>
 </head>
@@ -326,7 +176,7 @@
 
 <main>
 
-  <div class="pickup">
+  <div class="pickup" id="pickupSection">
     <div class="pickup-kicker">PICK UP</div>
     <h2>今月のピックアップ</h2>
     <p class="pickup-theme">準備中です</p>
@@ -335,844 +185,198 @@
     </div>
   </div>
 
-  <div class="grid">
-
-    <div class="card">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">個別面談</div>
-        <div class="banner-title">楽天の価値観教育</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>個別面談アーカイブ</h2>
-        <p class="desc">プロフィール・冒頭フックの型について話した回。2026/12/24 追加</p>
-        <div class="tags">
-          <span class="tag">約1時間</span>
-          <span class="tag">個別面談</span>
-        </div>
-        <div class="actions">
-          <a class="btn" href="https://youtu.be/0ZL5spZ_30M" target="_blank" rel="noopener">最初から視聴する</a>
-        </div>
-        <div class="parts">
-          <div class="parts-label">パートごとに視聴する</div>
-          <div class="part-row">
-            <span class="part-name">PASONAの法則<span class="part-time">5:00〜</span></span>
-            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=300" target="_blank" rel="noopener">ここから見る</a>
-          </div>
-          <div class="part-row">
-            <span class="part-name">実際の分析<span class="part-time">7:38〜</span></span>
-            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=458" target="_blank" rel="noopener">ここから見る</a>
-          </div>
-          <div class="part-row">
-            <span class="part-name">かなのストーリー徹底解説<span class="part-time">16:45〜</span></span>
-            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=1005" target="_blank" rel="noopener">ここから見る</a>
-          </div>
-          <div class="part-row">
-            <span class="part-name">みんなの質問回答<span class="part-time">31:17〜</span></span>
-            <a class="part-btn" href="https://youtu.be/0ZL5spZ_30M?t=1877" target="_blank" rel="noopener">ここから見る</a>
-          </div>
-        </div>
-      </div>
+  <div class="toolbar">
+    <div class="filter-group">
+      <label for="categoryFilter">カテゴリ</label>
+      <select id="categoryFilter">
+        <option value="">全て</option>
+      </select>
     </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">外部講師</div>
-        <div class="banner-title">外部講師講義</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>外部講師講義アーカイブ</h2>
-        <p class="desc">かなさん以外の外部講師の講義（7本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/gkRqzJ6Btbw" target="_blank" rel="noopener">
-            <span class="video-date">251215</span>
-            <span class="video-title">もちみみさん特別講義（交渉術）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/RmDnAMzbaUw" target="_blank" rel="noopener">
-            <span class="video-date">251219</span>
-            <span class="video-title">なっちゃん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/bRUfo4jVf7k" target="_blank" rel="noopener">
-            <span class="video-date">260228</span>
-            <span class="video-title">あやさん×かなさん合同勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/FXIHH-qD53M" target="_blank" rel="noopener">
-            <span class="video-date">260406</span>
-            <span class="video-title">しらたまさん特別講義</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/98wheMO6cyA" target="_blank" rel="noopener">
-            <span class="video-date">260428</span>
-            <span class="video-title">ちゃあさん楽天勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/nRxgOnRX-x8" target="_blank" rel="noopener">
-            <span class="video-date">4/14</span>
-            <span class="video-title">ちゃあさんストーリー勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/P8U0CJ4LbYk" target="_blank" rel="noopener">
-            <span class="video-date">12/23</span>
-            <span class="video-title">ちゃこさん「刺さるストーリーズの裏側」</span>
-          </a>
-        </div>
-      </div>
+    <div class="search-group">
+      <input id="searchInput" type="text" placeholder="動画タイトルで検索" />
     </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">添削会</div>
-        <div class="banner-title">添削会</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>添削会アーカイブ</h2>
-        <p class="desc">かなさんによる添削会アーカイブ（件数が多いのでスクロールできます）（87本）</p>
-        <div class="video-list scrollable">
-          <a class="video-row" href="https://youtu.be/RfWJk5MAEaE" target="_blank" rel="noopener">
-            <span class="video-date">260109</span>
-            <span class="video-title">まちゃんさん添削会（キヌユイ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/EgwoRumTkvM" target="_blank" rel="noopener">
-            <span class="video-date">260109</span>
-            <span class="video-title">りあさん添削会（らくらくベビー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/j0OG2H6-axQ" target="_blank" rel="noopener">
-            <span class="video-date">260109</span>
-            <span class="video-title">みくさん添削会（アトピロン）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/DsIXyyXfYYw" target="_blank" rel="noopener">
-            <span class="video-date">260109</span>
-            <span class="video-title">みーこさん添削会（リンサークリーナー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/APMf9y9eaXc" target="_blank" rel="noopener">
-            <span class="video-date">260121</span>
-            <span class="video-title">ゲリラ添削会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/RmIZBaYjFyg" target="_blank" rel="noopener">
-            <span class="video-date">260123</span>
-            <span class="video-title">ふうりさん（キヌユイ）みくさん（想い）添削会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/1n9UJkaNRKQ" target="_blank" rel="noopener">
-            <span class="video-date">260130</span>
-            <span class="video-title">めろさん添削会（サジー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/tKxZmpgMiwc" target="_blank" rel="noopener">
-            <span class="video-date">260206</span>
-            <span class="video-title">みくさん添削会（レベシェアねんね講座）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Vb7jns5-9jU" target="_blank" rel="noopener">
-            <span class="video-date">260206</span>
-            <span class="video-title">みんままさん添削会（在宅ワーク）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/zNqdzFi8hno" target="_blank" rel="noopener">
-            <span class="video-date">260223</span>
-            <span class="video-title">のんさん添削会（タカミ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/IT-E6ATtWDM" target="_blank" rel="noopener">
-            <span class="video-date">260220</span>
-            <span class="video-title">めろさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/7F5lJ7TVP7k" target="_blank" rel="noopener">
-            <span class="video-date">260227</span>
-            <span class="video-title">みくさん添削会（フィットキープ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/g5TdTd2-x9Q" target="_blank" rel="noopener">
-            <span class="video-date">260227</span>
-            <span class="video-title">りあさん添削会（アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/6Jcsw2EC_zA" target="_blank" rel="noopener">
-            <span class="video-date">260227</span>
-            <span class="video-title">めろさん添削会（サジー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/m_1dEa1bQF8" target="_blank" rel="noopener">
-            <span class="video-date">260227</span>
-            <span class="video-title">いとさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/QSj_SujBhss" target="_blank" rel="noopener">
-            <span class="video-date">260313</span>
-            <span class="video-title">みーこさん・ふうりさん添削会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/QgpDz6DfuNI" target="_blank" rel="noopener">
-            <span class="video-date">260320</span>
-            <span class="video-title">みくさん添削会（こどもチャレンジベビー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/xYY6vQYgl7Y" target="_blank" rel="noopener">
-            <span class="video-date">260320</span>
-            <span class="video-title">ふうりさん添削会（アロベビー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/4rztNuTvWTk" target="_blank" rel="noopener">
-            <span class="video-date">260320</span>
-            <span class="video-title">あきっちさん添削会（しょんさんチャート教材）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/36Eop3FbbKs" target="_blank" rel="noopener">
-            <span class="video-date">260326</span>
-            <span class="video-title">りあさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/3PNy4EOsD2E" target="_blank" rel="noopener">
-            <span class="video-date">260326</span>
-            <span class="video-title">もちまるさん添削会（想いアイコン）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/HHUiS8rAx9E" target="_blank" rel="noopener">
-            <span class="video-date">260326</span>
-            <span class="video-title">めろさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/N3tJhg09Kig" target="_blank" rel="noopener">
-            <span class="video-date">260326</span>
-            <span class="video-title">ふうりさん添削会（テアトル）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ZeponbMmVbw" target="_blank" rel="noopener">
-            <span class="video-date">260326</span>
-            <span class="video-title">グルコン添削会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/-q9_ysgoI0w" target="_blank" rel="noopener">
-            <span class="video-date">260403</span>
-            <span class="video-title">ましろさん添削会（想いアイコン）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/J6eC6eo9c3Q" target="_blank" rel="noopener">
-            <span class="video-date">260403</span>
-            <span class="video-title">しゃけさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/o6mi0WqjeIY" target="_blank" rel="noopener">
-            <span class="video-date">260403</span>
-            <span class="video-title">なえみんさん添削会（にこ鉄）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Y_PQ-Z4V5w0" target="_blank" rel="noopener">
-            <span class="video-date">260410</span>
-            <span class="video-title">もちまるさん添削会（アロベビー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/q-HF6SPt-EY" target="_blank" rel="noopener">
-            <span class="video-date">260410</span>
-            <span class="video-title">しらたまさん添削会（UCC）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/MOt1pr-F2jw" target="_blank" rel="noopener">
-            <span class="video-date">260410</span>
-            <span class="video-title">しゃけさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/r_HfMmnB-u0" target="_blank" rel="noopener">
-            <span class="video-date">260417</span>
-            <span class="video-title">めぐさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/jaiFztWGLpM" target="_blank" rel="noopener">
-            <span class="video-date">260417</span>
-            <span class="video-title">ましろさん添削会（レベシェアニューボーン）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Izz5CbelC9k" target="_blank" rel="noopener">
-            <span class="video-date">260417</span>
-            <span class="video-title">しゃけさん添削会（楽天リンク）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/mtgE5DCTpHg" target="_blank" rel="noopener">
-            <span class="video-date">260417</span>
-            <span class="video-title">りぃさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/6uaIqmxX4ks" target="_blank" rel="noopener">
-            <span class="video-date">260424</span>
-            <span class="video-title">りとママさん添削会（まんてんバランス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/u1z4DMXyU8Q" target="_blank" rel="noopener">
-            <span class="video-date">260424</span>
-            <span class="video-title">もちまるさん添削会（ムーンアップショーツ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/RK0bTPLMSn0" target="_blank" rel="noopener">
-            <span class="video-date">260501</span>
-            <span class="video-title">しゃけさん添削会（楽天アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/PwoH_EPAaLk" target="_blank" rel="noopener">
-            <span class="video-date">260501</span>
-            <span class="video-title">あきっちさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/nMe7LCTD0xI" target="_blank" rel="noopener">
-            <span class="video-date">260508</span>
-            <span class="video-title">さえさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/8oMOHy4wm6s" target="_blank" rel="noopener">
-            <span class="video-date">260508</span>
-            <span class="video-title">しらたまさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/nIvcZwmBLww" target="_blank" rel="noopener">
-            <span class="video-date">260508</span>
-            <span class="video-title">えみさん添削会（プロテイン）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ph0C3gyvE54" target="_blank" rel="noopener">
-            <span class="video-date">260508</span>
-            <span class="video-title">ましろさん添削会（バズキャンプチレ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/YoUVR65-JYY" target="_blank" rel="noopener">
-            <span class="video-date">260515</span>
-            <span class="video-title">るりさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/gnhW2UrfQtA" target="_blank" rel="noopener">
-            <span class="video-date">260515</span>
-            <span class="video-title">えみさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/KGPthV84ieQ" target="_blank" rel="noopener">
-            <span class="video-date">260515</span>
-            <span class="video-title">みんみんさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/lg9RAr2d4gw" target="_blank" rel="noopener">
-            <span class="video-date">260515</span>
-            <span class="video-title">はるさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/75XjtvrEcHE" target="_blank" rel="noopener">
-            <span class="video-date">260529</span>
-            <span class="video-title">しらたまさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Nhzz6ooZdiE" target="_blank" rel="noopener">
-            <span class="video-date">260605</span>
-            <span class="video-title">さえさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/YgwraDJ2x3g" target="_blank" rel="noopener">
-            <span class="video-date">260605</span>
-            <span class="video-title">みんみんさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/_kqQSdOopIs" target="_blank" rel="noopener">
-            <span class="video-date">260522</span>
-            <span class="video-title">もちまるさん添削会（アロベビー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/iYZmDdO0T2I" target="_blank" rel="noopener">
-            <span class="video-date">260522</span>
-            <span class="video-title">しゃけさん添削会（ココネ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/oJtB3Xpq3Pw" target="_blank" rel="noopener">
-            <span class="video-date">260522</span>
-            <span class="video-title">おはなさん添削会（モグモ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/mlTsR4JSLDE" target="_blank" rel="noopener">
-            <span class="video-date">260522</span>
-            <span class="video-title">さえさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/F-iPeErylBg" target="_blank" rel="noopener">
-            <span class="video-date">260612</span>
-            <span class="video-title">あきっちさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/s85CAlcGVFo" target="_blank" rel="noopener">
-            <span class="video-date">260612</span>
-            <span class="video-title">すずさん添削会（アフィ楽天）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/I0fcFxqi1Bc" target="_blank" rel="noopener">
-            <span class="video-date">260612</span>
-            <span class="video-title">なえみんさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/BbdxAMr2mn4" target="_blank" rel="noopener">
-            <span class="video-date">260619</span>
-            <span class="video-title">うぴさん添削会（保険のぜんぶ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/AmEfw3wi32E" target="_blank" rel="noopener">
-            <span class="video-date">260619</span>
-            <span class="video-title">ましろさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/xPCpr9OUkgU" target="_blank" rel="noopener">
-            <span class="video-date">260625</span>
-            <span class="video-title">もちまるさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/5Hk4-m631NU" target="_blank" rel="noopener">
-            <span class="video-date">260625</span>
-            <span class="video-title">るりさん添削会（サジー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/9-LWinK1y1U" target="_blank" rel="noopener">
-            <span class="video-date">260625</span>
-            <span class="video-title">なえみんさん添削会（にこにこ鉄分）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/VRNDHZu6pGM" target="_blank" rel="noopener">
-            <span class="video-date">260710</span>
-            <span class="video-title">なえみんさん添削会（楽天アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/y1RmHIkPieM" target="_blank" rel="noopener">
-            <span class="video-date">260710</span>
-            <span class="video-title">もちまるさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/IgsweaKjSjw" target="_blank" rel="noopener">
-            <span class="video-date">260710</span>
-            <span class="video-title">しゃけさん添削会（楽天アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/mTn4CjHnA2g" target="_blank" rel="noopener">
-            <span class="video-date">260717</span>
-            <span class="video-title">めぐさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/A3gU-Ujm8d4" target="_blank" rel="noopener">
-            <span class="video-date">260717</span>
-            <span class="video-title">うぴさん添削会（ほけんのぜんぶ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/NB0b9M1RyHM" target="_blank" rel="noopener">
-            <span class="video-date">260724</span>
-            <span class="video-title">もちまるさん添削会（アフィピットソー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/uhFdrxJDskc" target="_blank" rel="noopener">
-            <span class="video-date">260724</span>
-            <span class="video-title">ましろさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Vki1mXd4b3Q" target="_blank" rel="noopener">
-            <span class="video-date">260724</span>
-            <span class="video-title">しゃけさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/R7bBJfOGdqM" target="_blank" rel="noopener">
-            <span class="video-date">260724</span>
-            <span class="video-title">すずさん添削会（アフィデジタネ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/YGBy3irCumY" target="_blank" rel="noopener">
-            <span class="video-date">260807</span>
-            <span class="video-title">もちまるさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Bfq0nXQu0jc" target="_blank" rel="noopener">
-            <span class="video-date">260821</span>
-            <span class="video-title">うぴさん添削会（楽天アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/RLNuipx_IkU" target="_blank" rel="noopener">
-            <span class="video-date">260821</span>
-            <span class="video-title">めぐさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/_wbry3ndy7U" target="_blank" rel="noopener">
-            <span class="video-date">260828</span>
-            <span class="video-title">ましろさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/97qTnrBviQk" target="_blank" rel="noopener">
-            <span class="video-date">260828</span>
-            <span class="video-title">もちまるさん添削会（ティーフレックス）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/zOSmiZMSo1k" target="_blank" rel="noopener">
-            <span class="video-date">260828</span>
-            <span class="video-title">りとママさん添削会（mogumo）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/uOO06tPL394" target="_blank" rel="noopener">
-            <span class="video-date">260828</span>
-            <span class="video-title">おはなさん添削会（mogumo）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/U99ZEyAB9t8" target="_blank" rel="noopener">
-            <span class="video-date">260911</span>
-            <span class="video-title">すずさん添削会（楽天アフィ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/0t3iYDh8Rz8" target="_blank" rel="noopener">
-            <span class="video-date">260918</span>
-            <span class="video-title">もちまるさんグルコン（アテニア）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/zoFfOsnc0Us" target="_blank" rel="noopener">
-            <span class="video-date">260925</span>
-            <span class="video-title">もちまるさんグルコン（テアトル）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/VCqG_TEn-mw" target="_blank" rel="noopener">
-            <span class="video-date">260925</span>
-            <span class="video-title">しゃけさんグルコン（ターミナリアファーマ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/bv4f6sGrlBQ" target="_blank" rel="noopener">
-            <span class="video-date">11/23</span>
-            <span class="video-title">りーままさん添削会（ベジセーフ）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ttNNmneRGso" target="_blank" rel="noopener">
-            <span class="video-date">11/23</span>
-            <span class="video-title">さくさん添削会（楽天）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/MPjGMRgnoco" target="_blank" rel="noopener">
-            <span class="video-date">11/24</span>
-            <span class="video-title">めんちゃんさん添削会（想い）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/6uorQsV88CE" target="_blank" rel="noopener">
-            <span class="video-date">11/24</span>
-            <span class="video-title">かおりんさん添削会（nico石鹸）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ZiwoTQfLjyQ" target="_blank" rel="noopener">
-            <span class="video-date">11/24</span>
-            <span class="video-title">あいあいさん添削会（シーラー）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/kug7PMcmwWE" target="_blank" rel="noopener">
-            <span class="video-date">11/24</span>
-            <span class="video-title">すずのさん添削会（アロベビー）</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">かなさん講義</div>
-        <div class="banner-title">かなさん講義</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>かなさん講義アーカイブ</h2>
-        <p class="desc">かなさん本人による講義アーカイブ（3本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/BjBY4lh38aE" target="_blank" rel="noopener">
-            <span class="video-date">260216</span>
-            <span class="video-title">かなさん価値観教育ストーリーズ勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/QXcJnDiuxKQ" target="_blank" rel="noopener">
-            <span class="video-date">260731</span>
-            <span class="video-title">かなさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/8ZKX2tl6gHg" target="_blank" rel="noopener">
-            <span class="video-date">260925</span>
-            <span class="video-title">かなAIについて</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">講座生講義</div>
-        <div class="banner-title">講座生講義</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>講座生講義アーカイブ</h2>
-        <p class="desc">講座生による勉強会アーカイブ（7本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/MSUAcVsa2go" target="_blank" rel="noopener">
-            <span class="video-date">260113</span>
-            <span class="video-title">アリサさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/daa-nNuXA-I" target="_blank" rel="noopener">
-            <span class="video-date">260126</span>
-            <span class="video-title">ゆっきーさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/KLP8Dm8D_q0" target="_blank" rel="noopener">
-            <span class="video-date">260213</span>
-            <span class="video-title">あいさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/0kVcg8kFq-s" target="_blank" rel="noopener">
-            <span class="video-date">260525</span>
-            <span class="video-title">ゆるさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/wD1cIR6nGRc" target="_blank" rel="noopener">
-            <span class="video-date">260617</span>
-            <span class="video-title">さえさん特別勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/eXz5sNSNTlY" target="_blank" rel="noopener">
-            <span class="video-date">260705</span>
-            <span class="video-title">めろさん勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/8eP4W6gjan8" target="_blank" rel="noopener">
-            <span class="video-date">260915</span>
-            <span class="video-title">はぴままさん勉強会</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">月1ライブ</div>
-        <div class="banner-title">月1ライブ</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>月1ライブアーカイブ</h2>
-        <p class="desc">月1ライブ・月1zoomアーカイブ（5本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/QhwuFYg3HGQ" target="_blank" rel="noopener">
-            <span class="video-date">260803</span>
-            <span class="video-title">Link月1ライブ</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ZOXZNPxR-wo" target="_blank" rel="noopener">
-            <span class="video-date">260901</span>
-            <span class="video-title">Link月1zoom</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/GC0OJ8KjEu0" target="_blank" rel="noopener">
-            <span class="video-date">260901</span>
-            <span class="video-title">月1zoom</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/SpqTedWDQcM" target="_blank" rel="noopener">
-            <span class="video-date">11/12</span>
-            <span class="video-title">Link月一zoom</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/rK91XoEZz-s" target="_blank" rel="noopener">
-            <span class="video-date">12/5</span>
-            <span class="video-title">Link月一zoom</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">Link合宿</div>
-        <div class="banner-title">Link合宿</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>Link合宿アーカイブ</h2>
-        <p class="desc">Link合宿アーカイブ（11本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/Fs2XE2DXOUc" target="_blank" rel="noopener">
-            <span class="video-date">11/3</span>
-            <span class="video-title">Link合宿：りあさん「アカウントの世界観」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/4odSekTJhl0" target="_blank" rel="noopener">
-            <span class="video-date">11/3</span>
-            <span class="video-title">Link合宿：はるさん「教育費と投資のきほん」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/JiLVgO60a00" target="_blank" rel="noopener">
-            <span class="video-date">11/3</span>
-            <span class="video-title">Link合宿：めろさん「プチバズから100万回再生」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/N3PMK4zrsM4" target="_blank" rel="noopener">
-            <span class="video-date">11/4</span>
-            <span class="video-title">Link合宿：のんさん「美容商材の撮影と編集」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/F6xurvD5zlI" target="_blank" rel="noopener">
-            <span class="video-date">11/4</span>
-            <span class="video-title">Link合宿：しらたまさん「苦手をできそうに」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/As7EeSV0haw" target="_blank" rel="noopener">
-            <span class="video-date">11/4</span>
-            <span class="video-title">Link合宿：もちまるさん「時間管理と行動習慣」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/4ufTV-0QJx8" target="_blank" rel="noopener">
-            <span class="video-date">11/5</span>
-            <span class="video-title">Link合宿：みいママさん「ファン化に繋がるストーリー」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/NXdnQT0wYSg" target="_blank" rel="noopener">
-            <span class="video-date">11/5</span>
-            <span class="video-title">Link合宿：めぐさん「キレイを育てる顔ヨガ習慣」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/Pqt0O4LIUIU" target="_blank" rel="noopener">
-            <span class="video-date">11/5</span>
-            <span class="video-title">Link合宿：みーこさん「リールからストーリーへ」</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/W360C-TGVjg" target="_blank" rel="noopener">
-            <span class="video-date">11/5</span>
-            <span class="video-title">Link合宿：ふうりさん</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/d70rcJXWsNw" target="_blank" rel="noopener">
-            <span class="video-date">11/5</span>
-            <span class="video-title">Link合宿：うぴさん</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">重要アウトプット</div>
-        <div class="banner-title">【重要アウトプット】</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>【重要アウトプット】アーカイブ</h2>
-        <p class="desc">特に重要なアウトプット・分析回（4本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/8Y6DV5mZt9U" target="_blank" rel="noopener">
-            <span class="video-date">260601</span>
-            <span class="video-title">緊急zoom マスター合宿アウトプット</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/XfkGDJubH_w" target="_blank" rel="noopener">
-            <span class="video-date">260908</span>
-            <span class="video-title">スパセ緊急zoom</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/L0g0uyosZ2k" target="_blank" rel="noopener">
-            <span class="video-date">11/10</span>
-            <span class="video-title">成果報告者限定zoom</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/bY4tLAo6iX4" target="_blank" rel="noopener">
-            <span class="video-date">11/23</span>
-            <span class="video-title">添削会後：なるさんストーリー分析</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">質問会</div>
-        <div class="banner-title">質問会</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>質問会アーカイブ</h2>
-        <p class="desc">質問会・質疑応答アーカイブ（9本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/zr_c-Wg_21Y" target="_blank" rel="noopener">
-            <span class="video-date">3/5</span>
-            <span class="video-title">かずまさん合同質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/yW_hlAysNUE" target="_blank" rel="noopener">
-            <span class="video-date">260421</span>
-            <span class="video-title">Link質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/fbf8YyeohLA" target="_blank" rel="noopener">
-            <span class="video-date">260515</span>
-            <span class="video-title">質疑応答会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/rY3MEJ8iuj8" target="_blank" rel="noopener">
-            <span class="video-date">260527</span>
-            <span class="video-title">Link質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/a_6vIPbPr6o" target="_blank" rel="noopener">
-            <span class="video-date">260529</span>
-            <span class="video-title">グルコン質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/sEhJNts1lVw" target="_blank" rel="noopener">
-            <span class="video-date">250522</span>
-            <span class="video-title">質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/mfDxLdeJUDc" target="_blank" rel="noopener">
-            <span class="video-date">260612</span>
-            <span class="video-title">質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/a9SdHalp3v8" target="_blank" rel="noopener">
-            <span class="video-date">260625</span>
-            <span class="video-title">質問会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/wvPt7Oyag7g" target="_blank" rel="noopener">
-            <span class="video-date">260703</span>
-            <span class="video-title">質問会</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">壁打ち</div>
-        <div class="banner-title">壁打ち</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>壁打ちアーカイブ</h2>
-        <p class="desc">壁打ち・作戦会議アーカイブ（4本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/j8R1eDlOUvQ" target="_blank" rel="noopener">
-            <span class="video-date">260424</span>
-            <span class="video-title">ポジション壁打ち会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/FgR1vWSkqh8" target="_blank" rel="noopener">
-            <span class="video-date">260501</span>
-            <span class="video-title">ポジション壁打ち会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/ndZ2sB8zmbU" target="_blank" rel="noopener">
-            <span class="video-date">260605</span>
-            <span class="video-title">マネタイズ壁打ち会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/wzsjkqdllbQ" target="_blank" rel="noopener">
-            <span class="video-date">260824</span>
-            <span class="video-title">ティーフレックス作戦会議</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">特典使い方</div>
-        <div class="banner-title">【特典使い方】</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>【特典使い方】アーカイブ</h2>
-        <p class="desc">特典ツールの使い方アーカイブ（3本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/KpIiMMmKhDY" target="_blank" rel="noopener">
-            <span class="video-date">260109</span>
-            <span class="video-title">グルコン目標設定</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/2vNjtHpUeyc" target="_blank" rel="noopener">
-            <span class="video-date">260612</span>
-            <span class="video-title">分析シートの使い方</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/fwlE1r-NvHk" target="_blank" rel="noopener">
-            <span class="video-date">260703</span>
-            <span class="video-title">価値観のズレシートの使い方（再）</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">かな勉強会</div>
-        <div class="banner-title">【かな勉強会】</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>【かな勉強会】アーカイブ</h2>
-        <p class="desc">テーマ別勉強会アーカイブ（6本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/PIU4tIxccTk" target="_blank" rel="noopener">
-            <span class="video-date">260206</span>
-            <span class="video-title">アフィ勉強会</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/0wjAnQzmDYc" target="_blank" rel="noopener">
-            <span class="video-date">260417</span>
-            <span class="video-title">ポジション取りとエコひいき</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/1b1JJa4C8J0" target="_blank" rel="noopener">
-            <span class="video-date">260628</span>
-            <span class="video-title">フォロワーから見えるあなたとは？</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/SuXB80qiFPY" target="_blank" rel="noopener">
-            <span class="video-date">260817</span>
-            <span class="video-title">スパセ前の価値観教育とは</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/O2cvSv0TYlg" target="_blank" rel="noopener">
-            <span class="video-date">2026/9/6</span>
-            <span class="video-title">えこひいきのされ方 講義（さゆりさん）</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/7tKIpkcnhKM" target="_blank" rel="noopener">
-            <span class="video-date">260927</span>
-            <span class="video-title">マネタイズのいろは（かな）</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">成功事例</div>
-        <div class="banner-title">成功事例・分析</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>成功事例・分析アーカイブ</h2>
-        <p class="desc">成功事例・分析アーカイブ（2本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/QzEYY-isBlk" target="_blank" rel="noopener">
-            <span class="video-date">260227</span>
-            <span class="video-title">りあさん 収益131倍の裏側大公開</span>
-          </a>
-          <a class="video-row" href="https://youtu.be/DXZdy_ApGEA" target="_blank" rel="noopener">
-            <span class="video-date">260917</span>
-            <span class="video-title">スパセ成功事例（さち、うぴ）</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="banner">
-        <span class="kicker">Archive</span>
-        <div class="label">その他イベント</div>
-        <div class="banner-title">その他イベント</div>
-        <span class="spark">✦</span>
-      </div>
-      <div class="card-body">
-        <h2>その他イベントアーカイブ</h2>
-        <p class="desc">その他イベントアーカイブ（1本）</p>
-        <div class="video-list">
-          <a class="video-row" href="https://youtu.be/ZUaXFJCi-SI" target="_blank" rel="noopener">
-            <span class="video-date">260223</span>
-            <span class="video-title">【Linkオフ会】価値観教育ストーリー作成会FB</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+  <div id="homeView" class="grid"></div>
+
+  <div id="detailView" hidden>
+    <nav class="breadcrumb"><a id="backToHome">ホーム</a> / <span id="detailCategoryName"></span></nav>
+    <div class="detail-layout">
+      <div class="detail-thumb">
+        <div class="banner" id="detailBanner">
+          <span class="kicker">Archive</span>
+          <div class="label" id="detailLabel"></div>
+          <div class="banner-title" id="detailTitle"></div>
+          <span class="spark">✦</span>
+        </div>
+        <div class="thumb-foot" id="detailDesc"></div>
+      </div>
+      <div class="detail-lessons">
+        <h3>メインレッスン</h3>
+        <div class="lesson-box" id="lessonList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="searchView" hidden>
+    <nav class="breadcrumb"><a id="backToHomeFromSearch">ホーム</a> / <span>検索結果</span></nav>
+    <p class="search-meta" id="searchMeta"></p>
+    <div class="lesson-box" id="searchResultList"></div>
+  </div>
+
 </main>
 
 <footer>
   このページはリンクを知っている人のみ閲覧できます
 </footer>
+
+<script>
+const ARCHIVE_DATA = [{"key": "個別面談", "label": "楽天の価値観教育", "desc": "プロフィール・冒頭フックの型について話した回", "count": 1, "special": "parts", "main_url": "https://youtu.be/0ZL5spZ_30M", "parts": [{"name": "PASONAの法則", "time": "5:00〜", "url": "https://youtu.be/0ZL5spZ_30M?t=300"}, {"name": "実際の分析", "time": "7:38〜", "url": "https://youtu.be/0ZL5spZ_30M?t=458"}, {"name": "かなのストーリー徹底解説", "time": "16:45〜", "url": "https://youtu.be/0ZL5spZ_30M?t=1005"}, {"name": "みんなの質問回答", "time": "31:17〜", "url": "https://youtu.be/0ZL5spZ_30M?t=1877"}], "items": [{"date": "251224", "title": "楽天の価値観教育", "url": "https://youtu.be/0ZL5spZ_30M"}]}, {"key": "外部講師", "label": "外部講師講義", "desc": "かなさん以外の外部講師の講義", "count": 7, "special": null, "items": [{"date": "251215", "title": "もちみみさん特別講義（交渉術）", "url": "https://youtu.be/gkRqzJ6Btbw"}, {"date": "251219", "title": "なっちゃん勉強会", "url": "https://youtu.be/RmDnAMzbaUw"}, {"date": "260228", "title": "あやさん×かなさん合同勉強会", "url": "https://youtu.be/bRUfo4jVf7k"}, {"date": "260406", "title": "しらたまさん特別講義", "url": "https://youtu.be/FXIHH-qD53M"}, {"date": "260428", "title": "ちゃあさん楽天勉強会", "url": "https://youtu.be/98wheMO6cyA"}, {"date": "4/14", "title": "ちゃあさんストーリー勉強会", "url": "https://youtu.be/nRxgOnRX-x8"}, {"date": "12/23", "title": "ちゃこさん「刺さるストーリーズの裏側」", "url": "https://youtu.be/P8U0CJ4LbYk"}]}, {"key": "添削会", "label": "添削会", "desc": "かなさんによる添削会アーカイブ（件数が多いのでスクロールできます）", "count": 87, "special": null, "items": [{"date": "260109", "title": "まちゃんさん添削会（キヌユイ）", "url": "https://youtu.be/RfWJk5MAEaE"}, {"date": "260109", "title": "りあさん添削会（らくらくベビー）", "url": "https://youtu.be/EgwoRumTkvM"}, {"date": "260109", "title": "みくさん添削会（アトピロン）", "url": "https://youtu.be/j0OG2H6-axQ"}, {"date": "260109", "title": "みーこさん添削会（リンサークリーナー）", "url": "https://youtu.be/DsIXyyXfYYw"}, {"date": "260121", "title": "ゲリラ添削会", "url": "https://youtu.be/APMf9y9eaXc"}, {"date": "260123", "title": "ふうりさん（キヌユイ）みくさん（想い）添削会", "url": "https://youtu.be/RmIZBaYjFyg"}, {"date": "260130", "title": "めろさん添削会（サジー）", "url": "https://youtu.be/1n9UJkaNRKQ"}, {"date": "260206", "title": "みくさん添削会（レベシェアねんね講座）", "url": "https://youtu.be/tKxZmpgMiwc"}, {"date": "260206", "title": "みんままさん添削会（在宅ワーク）", "url": "https://youtu.be/Vb7jns5-9jU"}, {"date": "260223", "title": "のんさん添削会（タカミ）", "url": "https://youtu.be/zNqdzFi8hno"}, {"date": "260220", "title": "めろさん添削会（想い）", "url": "https://youtu.be/IT-E6ATtWDM"}, {"date": "260227", "title": "みくさん添削会（フィットキープ）", "url": "https://youtu.be/7F5lJ7TVP7k"}, {"date": "260227", "title": "りあさん添削会（アフィ）", "url": "https://youtu.be/g5TdTd2-x9Q"}, {"date": "260227", "title": "めろさん添削会（サジー）", "url": "https://youtu.be/6Jcsw2EC_zA"}, {"date": "260227", "title": "いとさん添削会（想い）", "url": "https://youtu.be/m_1dEa1bQF8"}, {"date": "260313", "title": "みーこさん・ふうりさん添削会", "url": "https://youtu.be/QSj_SujBhss"}, {"date": "260320", "title": "みくさん添削会（こどもチャレンジベビー）", "url": "https://youtu.be/QgpDz6DfuNI"}, {"date": "260320", "title": "ふうりさん添削会（アロベビー）", "url": "https://youtu.be/xYY6vQYgl7Y"}, {"date": "260320", "title": "あきっちさん添削会（しょんさんチャート教材）", "url": "https://youtu.be/4rztNuTvWTk"}, {"date": "260326", "title": "りあさん添削会（想い）", "url": "https://youtu.be/36Eop3FbbKs"}, {"date": "260326", "title": "もちまるさん添削会（想いアイコン）", "url": "https://youtu.be/3PNy4EOsD2E"}, {"date": "260326", "title": "めろさん添削会（想い）", "url": "https://youtu.be/HHUiS8rAx9E"}, {"date": "260326", "title": "ふうりさん添削会（テアトル）", "url": "https://youtu.be/N3tJhg09Kig"}, {"date": "260326", "title": "グルコン添削会", "url": "https://youtu.be/ZeponbMmVbw"}, {"date": "260403", "title": "ましろさん添削会（想いアイコン）", "url": "https://youtu.be/-q9_ysgoI0w"}, {"date": "260403", "title": "しゃけさん添削会（想い）", "url": "https://youtu.be/J6eC6eo9c3Q"}, {"date": "260403", "title": "なえみんさん添削会（にこ鉄）", "url": "https://youtu.be/o6mi0WqjeIY"}, {"date": "260410", "title": "もちまるさん添削会（アロベビー）", "url": "https://youtu.be/Y_PQ-Z4V5w0"}, {"date": "260410", "title": "しらたまさん添削会（UCC）", "url": "https://youtu.be/q-HF6SPt-EY"}, {"date": "260410", "title": "しゃけさん添削会（想い）", "url": "https://youtu.be/MOt1pr-F2jw"}, {"date": "260417", "title": "めぐさん添削会（想い）", "url": "https://youtu.be/r_HfMmnB-u0"}, {"date": "260417", "title": "ましろさん添削会（レベシェアニューボーン）", "url": "https://youtu.be/jaiFztWGLpM"}, {"date": "260417", "title": "しゃけさん添削会（楽天リンク）", "url": "https://youtu.be/Izz5CbelC9k"}, {"date": "260417", "title": "りぃさん添削会（想い）", "url": "https://youtu.be/mtgE5DCTpHg"}, {"date": "260424", "title": "りとママさん添削会（まんてんバランス）", "url": "https://youtu.be/6uaIqmxX4ks"}, {"date": "260424", "title": "もちまるさん添削会（ムーンアップショーツ）", "url": "https://youtu.be/u1z4DMXyU8Q"}, {"date": "260501", "title": "しゃけさん添削会（楽天アフィ）", "url": "https://youtu.be/RK0bTPLMSn0"}, {"date": "260501", "title": "あきっちさん添削会（想い）", "url": "https://youtu.be/PwoH_EPAaLk"}, {"date": "260508", "title": "さえさん添削会（ティーフレックス）", "url": "https://youtu.be/nMe7LCTD0xI"}, {"date": "260508", "title": "しらたまさん添削会（想い）", "url": "https://youtu.be/8oMOHy4wm6s"}, {"date": "260508", "title": "えみさん添削会（プロテイン）", "url": "https://youtu.be/nIvcZwmBLww"}, {"date": "260508", "title": "ましろさん添削会（バズキャンプチレ）", "url": "https://youtu.be/ph0C3gyvE54"}, {"date": "260515", "title": "るりさん添削会（想い）", "url": "https://youtu.be/YoUVR65-JYY"}, {"date": "260515", "title": "えみさん添削会（想い）", "url": "https://youtu.be/gnhW2UrfQtA"}, {"date": "260515", "title": "みんみんさん添削会（想い）", "url": "https://youtu.be/KGPthV84ieQ"}, {"date": "260515", "title": "はるさん添削会（想い）", "url": "https://youtu.be/lg9RAr2d4gw"}, {"date": "260529", "title": "しらたまさん添削会（想い）", "url": "https://youtu.be/75XjtvrEcHE"}, {"date": "260605", "title": "さえさん添削会（想い）", "url": "https://youtu.be/Nhzz6ooZdiE"}, {"date": "260605", "title": "みんみんさん添削会（想い）", "url": "https://youtu.be/YgwraDJ2x3g"}, {"date": "260522", "title": "もちまるさん添削会（アロベビー）", "url": "https://youtu.be/_kqQSdOopIs"}, {"date": "260522", "title": "しゃけさん添削会（ココネ）", "url": "https://youtu.be/iYZmDdO0T2I"}, {"date": "260522", "title": "おはなさん添削会（モグモ）", "url": "https://youtu.be/oJtB3Xpq3Pw"}, {"date": "260522", "title": "さえさん添削会（ティーフレックス）", "url": "https://youtu.be/mlTsR4JSLDE"}, {"date": "260612", "title": "あきっちさん添削会（想い）", "url": "https://youtu.be/F-iPeErylBg"}, {"date": "260612", "title": "すずさん添削会（アフィ楽天）", "url": "https://youtu.be/s85CAlcGVFo"}, {"date": "260612", "title": "なえみんさん添削会（想い）", "url": "https://youtu.be/I0fcFxqi1Bc"}, {"date": "260619", "title": "うぴさん添削会（保険のぜんぶ）", "url": "https://youtu.be/BbdxAMr2mn4"}, {"date": "260619", "title": "ましろさん添削会（想い）", "url": "https://youtu.be/AmEfw3wi32E"}, {"date": "260625", "title": "もちまるさん添削会（想い）", "url": "https://youtu.be/xPCpr9OUkgU"}, {"date": "260625", "title": "るりさん添削会（サジー）", "url": "https://youtu.be/5Hk4-m631NU"}, {"date": "260625", "title": "なえみんさん添削会（にこにこ鉄分）", "url": "https://youtu.be/9-LWinK1y1U"}, {"date": "260710", "title": "なえみんさん添削会（楽天アフィ）", "url": "https://youtu.be/VRNDHZu6pGM"}, {"date": "260710", "title": "もちまるさん添削会（ティーフレックス）", "url": "https://youtu.be/y1RmHIkPieM"}, {"date": "260710", "title": "しゃけさん添削会（楽天アフィ）", "url": "https://youtu.be/IgsweaKjSjw"}, {"date": "260717", "title": "めぐさん添削会（想い）", "url": "https://youtu.be/mTn4CjHnA2g"}, {"date": "260717", "title": "うぴさん添削会（ほけんのぜんぶ）", "url": "https://youtu.be/A3gU-Ujm8d4"}, {"date": "260724", "title": "もちまるさん添削会（アフィピットソー）", "url": "https://youtu.be/NB0b9M1RyHM"}, {"date": "260724", "title": "ましろさん添削会（想い）", "url": "https://youtu.be/uhFdrxJDskc"}, {"date": "260724", "title": "しゃけさん添削会（想い）", "url": "https://youtu.be/Vki1mXd4b3Q"}, {"date": "260724", "title": "すずさん添削会（アフィデジタネ）", "url": "https://youtu.be/R7bBJfOGdqM"}, {"date": "260807", "title": "もちまるさん添削会（ティーフレックス）", "url": "https://youtu.be/YGBy3irCumY"}, {"date": "260821", "title": "うぴさん添削会（楽天アフィ）", "url": "https://youtu.be/Bfq0nXQu0jc"}, {"date": "260821", "title": "めぐさん添削会（想い）", "url": "https://youtu.be/RLNuipx_IkU"}, {"date": "260828", "title": "ましろさん添削会（ティーフレックス）", "url": "https://youtu.be/_wbry3ndy7U"}, {"date": "260828", "title": "もちまるさん添削会（ティーフレックス）", "url": "https://youtu.be/97qTnrBviQk"}, {"date": "260828", "title": "りとママさん添削会（mogumo）", "url": "https://youtu.be/zOSmiZMSo1k"}, {"date": "260828", "title": "おはなさん添削会（mogumo）", "url": "https://youtu.be/uOO06tPL394"}, {"date": "260911", "title": "すずさん添削会（楽天アフィ）", "url": "https://youtu.be/U99ZEyAB9t8"}, {"date": "260918", "title": "もちまるさんグルコン（アテニア）", "url": "https://youtu.be/0t3iYDh8Rz8"}, {"date": "260925", "title": "もちまるさんグルコン（テアトル）", "url": "https://youtu.be/zoFfOsnc0Us"}, {"date": "260925", "title": "しゃけさんグルコン（ターミナリアファーマ）", "url": "https://youtu.be/VCqG_TEn-mw"}, {"date": "11/23", "title": "りーままさん添削会（ベジセーフ）", "url": "https://youtu.be/bv4f6sGrlBQ"}, {"date": "11/23", "title": "さくさん添削会（楽天）", "url": "https://youtu.be/ttNNmneRGso"}, {"date": "11/24", "title": "めんちゃんさん添削会（想い）", "url": "https://youtu.be/MPjGMRgnoco"}, {"date": "11/24", "title": "かおりんさん添削会（nico石鹸）", "url": "https://youtu.be/6uorQsV88CE"}, {"date": "11/24", "title": "あいあいさん添削会（シーラー）", "url": "https://youtu.be/ZiwoTQfLjyQ"}, {"date": "11/24", "title": "すずのさん添削会（アロベビー）", "url": "https://youtu.be/kug7PMcmwWE"}]}, {"key": "かなさん講義", "label": "かなさん講義", "desc": "かなさん本人による講義アーカイブ", "count": 3, "special": null, "items": [{"date": "260216", "title": "かなさん価値観教育ストーリーズ勉強会", "url": "https://youtu.be/BjBY4lh38aE"}, {"date": "260731", "title": "かなさん勉強会", "url": "https://youtu.be/QXcJnDiuxKQ"}, {"date": "260925", "title": "かなAIについて", "url": "https://youtu.be/8ZKX2tl6gHg"}]}, {"key": "講座生講義", "label": "講座生講義", "desc": "講座生による勉強会アーカイブ", "count": 7, "special": null, "items": [{"date": "260113", "title": "アリサさん勉強会", "url": "https://youtu.be/MSUAcVsa2go"}, {"date": "260126", "title": "ゆっきーさん勉強会", "url": "https://youtu.be/daa-nNuXA-I"}, {"date": "260213", "title": "あいさん勉強会", "url": "https://youtu.be/KLP8Dm8D_q0"}, {"date": "260525", "title": "ゆるさん勉強会", "url": "https://youtu.be/0kVcg8kFq-s"}, {"date": "260617", "title": "さえさん特別勉強会", "url": "https://youtu.be/wD1cIR6nGRc"}, {"date": "260705", "title": "めろさん勉強会", "url": "https://youtu.be/eXz5sNSNTlY"}, {"date": "260915", "title": "はぴままさん勉強会", "url": "https://youtu.be/8eP4W6gjan8"}]}, {"key": "月1ライブ", "label": "月1ライブ", "desc": "月1ライブ・月1zoomアーカイブ", "count": 5, "special": null, "items": [{"date": "260803", "title": "Link月1ライブ", "url": "https://youtu.be/QhwuFYg3HGQ"}, {"date": "260901", "title": "Link月1zoom", "url": "https://youtu.be/ZOXZNPxR-wo"}, {"date": "260901", "title": "月1zoom", "url": "https://youtu.be/GC0OJ8KjEu0"}, {"date": "11/12", "title": "Link月一zoom", "url": "https://youtu.be/SpqTedWDQcM"}, {"date": "12/5", "title": "Link月一zoom", "url": "https://youtu.be/rK91XoEZz-s"}]}, {"key": "Link合宿", "label": "Link合宿", "desc": "Link合宿アーカイブ", "count": 11, "special": null, "items": [{"date": "11/3", "title": "Link合宿：りあさん「アカウントの世界観」", "url": "https://youtu.be/Fs2XE2DXOUc"}, {"date": "11/3", "title": "Link合宿：はるさん「教育費と投資のきほん」", "url": "https://youtu.be/4odSekTJhl0"}, {"date": "11/3", "title": "Link合宿：めろさん「プチバズから100万回再生」", "url": "https://youtu.be/JiLVgO60a00"}, {"date": "11/4", "title": "Link合宿：のんさん「美容商材の撮影と編集」", "url": "https://youtu.be/N3PMK4zrsM4"}, {"date": "11/4", "title": "Link合宿：しらたまさん「苦手をできそうに」", "url": "https://youtu.be/F6xurvD5zlI"}, {"date": "11/4", "title": "Link合宿：もちまるさん「時間管理と行動習慣」", "url": "https://youtu.be/As7EeSV0haw"}, {"date": "11/5", "title": "Link合宿：みいママさん「ファン化に繋がるストーリー」", "url": "https://youtu.be/4ufTV-0QJx8"}, {"date": "11/5", "title": "Link合宿：めぐさん「キレイを育てる顔ヨガ習慣」", "url": "https://youtu.be/NXdnQT0wYSg"}, {"date": "11/5", "title": "Link合宿：みーこさん「リールからストーリーへ」", "url": "https://youtu.be/Pqt0O4LIUIU"}, {"date": "11/5", "title": "Link合宿：ふうりさん", "url": "https://youtu.be/W360C-TGVjg"}, {"date": "11/5", "title": "Link合宿：うぴさん", "url": "https://youtu.be/d70rcJXWsNw"}]}, {"key": "重要アウトプット", "label": "【重要アウトプット】", "desc": "特に重要なアウトプット・分析回", "count": 4, "special": null, "items": [{"date": "260601", "title": "緊急zoom マスター合宿アウトプット", "url": "https://youtu.be/8Y6DV5mZt9U"}, {"date": "260908", "title": "スパセ緊急zoom", "url": "https://youtu.be/XfkGDJubH_w"}, {"date": "11/10", "title": "成果報告者限定zoom", "url": "https://youtu.be/L0g0uyosZ2k"}, {"date": "11/23", "title": "添削会後：なるさんストーリー分析", "url": "https://youtu.be/bY4tLAo6iX4"}]}, {"key": "質問会", "label": "質問会", "desc": "質問会・質疑応答アーカイブ", "count": 9, "special": null, "items": [{"date": "3/5", "title": "かずまさん合同質問会", "url": "https://youtu.be/zr_c-Wg_21Y"}, {"date": "260421", "title": "Link質問会", "url": "https://youtu.be/yW_hlAysNUE"}, {"date": "260515", "title": "質疑応答会", "url": "https://youtu.be/fbf8YyeohLA"}, {"date": "260527", "title": "Link質問会", "url": "https://youtu.be/rY3MEJ8iuj8"}, {"date": "260529", "title": "グルコン質問会", "url": "https://youtu.be/a_6vIPbPr6o"}, {"date": "250522", "title": "質問会", "url": "https://youtu.be/sEhJNts1lVw"}, {"date": "260612", "title": "質問会", "url": "https://youtu.be/mfDxLdeJUDc"}, {"date": "260625", "title": "質問会", "url": "https://youtu.be/a9SdHalp3v8"}, {"date": "260703", "title": "質問会", "url": "https://youtu.be/wvPt7Oyag7g"}]}, {"key": "壁打ち", "label": "壁打ち", "desc": "壁打ち・作戦会議アーカイブ", "count": 4, "special": null, "items": [{"date": "260424", "title": "ポジション壁打ち会", "url": "https://youtu.be/j8R1eDlOUvQ"}, {"date": "260501", "title": "ポジション壁打ち会", "url": "https://youtu.be/FgR1vWSkqh8"}, {"date": "260605", "title": "マネタイズ壁打ち会", "url": "https://youtu.be/ndZ2sB8zmbU"}, {"date": "260824", "title": "ティーフレックス作戦会議", "url": "https://youtu.be/wzsjkqdllbQ"}]}, {"key": "特典使い方", "label": "【特典使い方】", "desc": "特典ツールの使い方アーカイブ", "count": 3, "special": null, "items": [{"date": "260109", "title": "グルコン目標設定", "url": "https://youtu.be/KpIiMMmKhDY"}, {"date": "260612", "title": "分析シートの使い方", "url": "https://youtu.be/2vNjtHpUeyc"}, {"date": "260703", "title": "価値観のズレシートの使い方（再）", "url": "https://youtu.be/fwlE1r-NvHk"}]}, {"key": "かな勉強会", "label": "【かな勉強会】", "desc": "テーマ別勉強会アーカイブ", "count": 6, "special": null, "items": [{"date": "260206", "title": "アフィ勉強会", "url": "https://youtu.be/PIU4tIxccTk"}, {"date": "260417", "title": "ポジション取りとエコひいき", "url": "https://youtu.be/0wjAnQzmDYc"}, {"date": "260628", "title": "フォロワーから見えるあなたとは？", "url": "https://youtu.be/1b1JJa4C8J0"}, {"date": "260817", "title": "スパセ前の価値観教育とは", "url": "https://youtu.be/SuXB80qiFPY"}, {"date": "2026/9/6", "title": "えこひいきのされ方 講義（さゆりさん）", "url": "https://youtu.be/O2cvSv0TYlg"}, {"date": "260927", "title": "マネタイズのいろは（かな）", "url": "https://youtu.be/7tKIpkcnhKM"}]}, {"key": "成功事例", "label": "成功事例・分析", "desc": "成功事例・分析アーカイブ", "count": 2, "special": null, "items": [{"date": "260227", "title": "りあさん 収益131倍の裏側大公開", "url": "https://youtu.be/QzEYY-isBlk"}, {"date": "260917", "title": "スパセ成功事例（さち、うぴ）", "url": "https://youtu.be/DXZdy_ApGEA"}]}, {"key": "その他イベント", "label": "その他イベント", "desc": "その他イベントアーカイブ", "count": 1, "special": null, "items": [{"date": "260223", "title": "【Linkオフ会】価値観教育ストーリー作成会FB", "url": "https://youtu.be/ZUaXFJCi-SI"}]}];
+
+const homeView = document.getElementById('homeView');
+const detailView = document.getElementById('detailView');
+const searchView = document.getElementById('searchView');
+const categoryFilter = document.getElementById('categoryFilter');
+const searchInput = document.getElementById('searchInput');
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderHome() {
+  homeView.innerHTML = ARCHIVE_DATA.map(cat => `
+    <div class="card">
+      <div class="banner">
+        <span class="kicker">Archive</span>
+        <div class="label">${esc(cat.key)}</div>
+        <div class="banner-title">${esc(cat.label)}</div>
+        <span class="spark">✦</span>
+      </div>
+      <div class="card-body">
+        <h2>${esc(cat.label)}アーカイブ</h2>
+        <p class="desc">${esc(cat.desc)}</p>
+        <div class="tags"><span class="tag">${cat.count}本</span></div>
+        <div class="actions">
+          <button class="btn" onclick="showDetail('${esc(cat.key)}')">視聴する</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function populateFilter() {
+  ARCHIVE_DATA.forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat.key;
+    opt.textContent = cat.key;
+    categoryFilter.appendChild(opt);
+  });
+}
+
+function showHome() {
+  homeView.hidden = false;
+  detailView.hidden = true;
+  searchView.hidden = true;
+  categoryFilter.value = '';
+  searchInput.value = '';
+}
+
+function showDetail(key) {
+  const cat = ARCHIVE_DATA.find(c => c.key === key);
+  if (!cat) return;
+  homeView.hidden = true;
+  detailView.hidden = false;
+  searchView.hidden = true;
+  categoryFilter.value = key;
+  searchInput.value = '';
+
+  document.getElementById('detailCategoryName').textContent = cat.label;
+  document.getElementById('detailLabel').textContent = cat.key;
+  document.getElementById('detailTitle').textContent = cat.label;
+  document.getElementById('detailDesc').textContent = cat.desc + '（' + cat.count + '本）';
+
+  const lessonList = document.getElementById('lessonList');
+  if (cat.special === 'parts') {
+    let rowsHtml = `
+      <div class="lesson-row">
+        <div class="lesson-text">
+          <span class="lesson-title">${esc(cat.label)}（最初から視聴する）</span>
+        </div>
+        <a class="btn" href="${esc(cat.main_url)}" target="_blank" rel="noopener">視聴する</a>
+      </div>`;
+    cat.parts.forEach(p => {
+      rowsHtml += `
+      <div class="lesson-row">
+        <div class="lesson-text">
+          <span class="lesson-title">${esc(p.name)}</span>
+          <span class="lesson-date">${esc(p.time)}</span>
+        </div>
+        <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">視聴する</a>
+      </div>`;
+    });
+    lessonList.innerHTML = rowsHtml;
+  } else {
+    lessonList.innerHTML = cat.items.map(item => `
+      <div class="lesson-row">
+        <div class="lesson-text">
+          <span class="lesson-title">${esc(item.title)}</span>
+          <span class="lesson-date">${esc(item.date)}</span>
+        </div>
+        <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">視聴する</a>
+      </div>
+    `).join('');
+  }
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function runSearch(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) { showHome(); return; }
+  homeView.hidden = true;
+  detailView.hidden = true;
+  searchView.hidden = false;
+  categoryFilter.value = '';
+
+  const results = [];
+  ARCHIVE_DATA.forEach(cat => {
+    cat.items.forEach(item => {
+      if (item.title.toLowerCase().includes(q)) {
+        results.push({cat: cat.key, catLabel: cat.label, item});
+      }
+    });
+    if (cat.special === 'parts') {
+      cat.parts.forEach(p => {
+        if (p.name.toLowerCase().includes(q)) {
+          results.push({cat: cat.key, catLabel: cat.label, item: {title: p.name, date: p.time, url: p.url}});
+        }
+      });
+    }
+  });
+
+  document.getElementById('searchMeta').textContent = `「${query}」の検索結果: ${results.length}件`;
+  document.getElementById('searchResultList').innerHTML = results.map(r => `
+    <div class="lesson-row">
+      <div class="lesson-text">
+        <span class="lesson-title"><span class="result-tag">${esc(r.catLabel)}</span>${esc(r.item.title)}</span>
+        <span class="lesson-date">${esc(r.item.date)}</span>
+      </div>
+      <a class="btn" href="${esc(r.item.url)}" target="_blank" rel="noopener">視聴する</a>
+    </div>
+  `).join('') || '<div class="lesson-row"><div class="lesson-text"><span class="lesson-title">該当する動画が見つかりませんでした</span></div></div>';
+}
+
+document.getElementById('backToHome').addEventListener('click', showHome);
+document.getElementById('backToHomeFromSearch').addEventListener('click', showHome);
+categoryFilter.addEventListener('change', (e) => {
+  if (e.target.value) showDetail(e.target.value);
+  else showHome();
+});
+searchInput.addEventListener('input', (e) => runSearch(e.target.value));
+
+populateFilter();
+renderHome();
+showHome();
+</script>
 
 </body>
 </html>
